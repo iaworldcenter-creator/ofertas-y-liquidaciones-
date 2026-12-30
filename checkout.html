@@ -425,9 +425,6 @@
                     <optgroup label="🚚 Paquetería Foránea / Nacional (Fuera de ZMG)" id="optgroup-national">
                         <option value="national" id="opt-national">FedEx / DHL / Estafeta Nacional Asegurado</option>
                     </optgroup>
-                    <optgroup label="🎉 Promoción Especial (Compras > $3,000 MXN en Piezas Compactas)" id="optgroup-free" class="hidden">
-                        <option value="0" id="opt-free-shipping">¡ENVÍO GRATIS ASEGURADO! (Piezas compactas estándar)</option>
-                    </optgroup>
                 </select>
 
                 <div id="shipping-warning-box" class="p-3.5 bg-slate-900 border border-cyan-500/40 rounded-2xl text-[11px] text-slate-200 leading-relaxed font-mono space-y-2">
@@ -814,7 +811,7 @@
   <!-- SCRIPT OFICIAL DE CHECKOUT DINÁMICO & PERSISTENCIA CRM -->
   <!-- SCRIPT OFICIAL DE CHECKOUT DINÁMICO & PERSISTENCIA CRM -->
   <!-- SCRIPT OFICIAL DE CHECKOUT DINÁMICO & PERSISTENCIA CRM -->
-  <script src="js/shared-cart-whatsapp.js?v=20261229_ship1"></script>
+  <script src="js/shared-cart-whatsapp.js?v=20261229_adv3"></script>
   <script>
     let currentPaymentMethod = 'tarjeta';
     let currentDeliveryMethod = 'domicilio';
@@ -1266,10 +1263,10 @@
             }
           }
         }
-        if (isManualChange && !calc.isHeavy && zoneSelect) {
+        if (isManualChange && !calc.isHeavy && calc.uberEstimate.isLocalZMG && (calc.subtotal || 0) < 2000 && zoneSelect) {
           const manualVal = parseFloat(zoneSelect.value);
-          if (!isNaN(manualVal)) {
-            finalShipping = manualVal;
+          if (!isNaN(manualVal) && manualVal >= 35) {
+            finalShipping = Math.max(manualVal, calc.uberEstimate.fee || 35);
           }
         }
       } else {
